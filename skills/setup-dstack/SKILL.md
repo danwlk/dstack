@@ -1,6 +1,6 @@
 ---
 name: setup-dstack
-description: Configure which models dstack uses per role and at what reasoning budget. Detects your available models and writes an always-applied rule that overrides the skill defaults. Use for /setup-dstack, "configure lock-in models", "dstack budget", or changing dstack's model choices.
+description: Configure which models dstack uses per role and at what reasoning budget. Detects your available models and writes an always-applied rule that overrides the skill defaults. Use for /setup-dstack, "configure dstack models", "dstack budget", or changing dstack's model choices.
 ---
 
 # Setup dstack
@@ -54,7 +54,7 @@ Write `~/.cursor/rules/dstack-models.mdc` with `alwaysApply: true`, the `# defau
 description: dstack per-role model choices (overrides skill defaults)
 alwaysApply: true
 ---
-# lock-in model configuration. One line per role. Delete a line to fall back to the skill default.
+# dstack model configuration. One line per role. Delete a line to fall back to the skill default.
 # `inherit-parent` or `auto` as a value: the role runs on the parent chat model (omit Task `model` and spawn `generalPurpose`). Alias entries in a panel list still count toward its fan-out.
 # defaults: 3
 # budget: large (xhigh)

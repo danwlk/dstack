@@ -1,0 +1,14 @@
+{
+  "name": "dstack",
+  "description": "danwlk's agent skills for Claude Code.",
+  "owner": {
+    "name": "danwlk"
+  },
+  "plugins": [
+    {
+      "name": "dstack",
+      "source": "./",
+      "description": "if you want to go fast, go deep first. dstack helps you write less, but higher quality code. rigorous agent workflows you can parallelize with confidence."
+    }
+  ]
+}

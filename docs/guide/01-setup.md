@@ -4,9 +4,14 @@ In this page you install the plugin, pick which models dstack uses, and run your
 
 ## Install the plugin
 
-dstack isn't installable yet. It still needs a marketplace file and the Claude Code copy of the skills.
+In Claude Code, run:
 
-Claude Code prefixes plugin commands, so each command in this guide takes a `dstack:` prefix there, such as `/dstack:setup-dstack`, which writes its model rule to `~/.claude/rules/lock-in-models.md`. The [Claude Code adapter](../harness/claude-code.md) covers the other differences.
+```text
+/plugin marketplace add danwlk/dstack
+/plugin install dstack@dstack
+```
+
+Claude Code prefixes plugin commands, so each command in this guide takes a `dstack:` prefix there, such as `/dstack:setup-dstack`, which writes its model rule to `~/.claude/rules/dstack-models.md`. The [Claude Code adapter](../harness/claude-code.md) covers the other differences.
 
 ## Pick your models
 
@@ -16,7 +21,7 @@ Run:
 /setup-dstack
 ```
 
-[`/setup-dstack`](../../skills/setup-dstack/SKILL.md) detects the models you have access to, asks for a reasoning budget, shows you each role (code delegates, judgment, the review panels), and asks what you want. Answer the questions. It writes `~/.cursor/rules/lock-in-models.mdc`, a small rule every dstack skill reads.
+[`/setup-dstack`](../../skills/setup-dstack/SKILL.md) detects the models you have access to, asks for a reasoning budget, shows you each role (code delegates, judgment, the review panels), and asks what you want. Answer the questions. It writes `~/.cursor/rules/dstack-models.mdc`, a small rule every dstack skill reads.
 
 The defaults are the same as the `large` budget. Code, prose, and judgment run on Opus 5.5 at `xhigh` reasoning, and the review panels and swarm workers run at `high`. No role runs above `xhigh`. Outside a review panel, Fable 5.2 runs only when you name it for a task or after two Opus 5.5 runs of the same brief fail their check. `medium` lowers each role one level and `small` lowers it two, and both spend fewer tokens.
 

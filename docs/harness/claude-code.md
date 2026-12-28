@@ -18,7 +18,7 @@ dstack skills use Cursor names. In Claude Code, read this file once per session,
 | --- | --- |
 | `subagent_type: generalPurpose` | `subagent_type: "general-purpose"` |
 | `dstack-agent`, `comment-sicko` | `dstack:dstack-agent`, `dstack:comment-sicko` |
-| The `model:` line in `dstack-agent`'s file | It holds a Cursor slug. Pass `model` and `effort` on every `Agent` call that spawns `dstack:dstack-agent`, mapped with the Models table, so that slug never reaches the API. |
+| The `model:` line in `dstack-agent`'s file | It defaults to `opus` at `xhigh`. Pass `model` and `effort`, mapped with the Models table, on every `Agent` call that spawns `dstack:dstack-agent`, so the role's model wins over that default. |
 | `readonly: true` | `subagent_type: "Explore"`. It keeps `Bash`, so the brief also says "do not edit files", and you check `git status` afterward. |
 | `readonly: false` | `general-purpose`. It keeps the session's MCP servers. |
 | `environment: "cloud"` | `isolation: "worktree"`. Name the branch or commit the worker checks out. |
@@ -35,7 +35,7 @@ dstack skills use Cursor names. In Claude Code, read this file once per session,
 | `claude-<family>-<version>-<effort>[-fast]`, such as `claude-opus-5-5-xhigh` | `model: "opus"` and `effort: "xhigh"`. `model` takes only `opus`, `sonnet`, `haiku`, `fable`. Drop `-fast`. |
 | A `gemini-*` or other non-Claude slug | Omit `model` so the agent runs on the session model, and say so. |
 | `auto` or `inherit-parent` | Omit `model`. |
-| The `lock-in-models.mdc` rule, `~/.cursor/rules/lock-in-models.mdc` | `~/.claude/rules/lock-in-models.md`. Claude Code loads it into every new session, so its role lines are already in context. If they are not, read the file. If the file or the role's line is missing, use the skill's default slug. |
+| The `dstack-models.mdc` rule, `~/.cursor/rules/dstack-models.mdc` | `~/.claude/rules/dstack-models.md`. Claude Code loads it into every new session, so its role lines are already in context. If they are not, read the file. If the file or the role's line is missing, use the skill's default slug. |
 | A role value `<model> <effort>`, such as `opus high` | `model: "opus"` and `effort: "high"`. |
 
 ## setup-dstack
@@ -44,7 +44,7 @@ Claude Code loads every `.md` file in `~/.claude/rules/` into each new session, 
 
 - Detect. The detected models are the `model` values that the `Agent` tool schema lists, each with an effort from its `effort` values. Write a real model as `<model> <effort>`, such as `opus xhigh`. The effort is the last token, so the budget step works as written.
 - Defaults. Map each default slug with the rows above: `claude-opus-5-5-xhigh-fast` is `opus xhigh`, `claude-opus-5-5-high-fast` is `opus high`, `claude-fable-5-2-high` is `fable high`, and `gemini-4-neon-xhigh` is `inherit-parent`.
-- Write. Write `~/.claude/rules/lock-in-models.md` with no frontmatter, then the comment lines, the `# budget` line, and one line per role from step 5. Overwrite the whole file. Never put the role lines in `CLAUDE.md` or `AGENTS.md`.
+- Write. Write `~/.claude/rules/dstack-models.md` with no frontmatter, then the comment lines, the `# budget` line, and one line per role from step 5. Overwrite the whole file. Never put the role lines in `CLAUDE.md` or `AGENTS.md`.
 
 ## Paths
 
@@ -65,4 +65,5 @@ Claude Code has no Cursor Automations, Bugbot, Cursor cloud agents, or built-in 
 | Cursor Automations: routines, `update_state` routine calls, `api2.cursor.sh/automations` webhooks, routine wakes, and `SendToUser` secret requests | Skip with the line. |
 | Bugbot | Bugbot comments on a GitHub PR are ordinary review threads, so triage them with the forge command that the step gives. Skip a step that starts, waits for, or configures Bugbot when the PR has no Bugbot check or comment. |
 | Cursor cloud agents | `environment: "cloud"` maps to a worktree, as in Subagent fields. Skip a step that needs the cloud agent itself, such as its dashboard status or its own machine. |
+| `/deslop`, `control-cli`, and `control-ui` from `cursor-team-kit` | That plugin is not available here. For `/deslop`, strip needless code and narrating comments from the diff yourself. For the other two, drive the app with the session's browser tools or `Bash`. That is not a skip, so write no line. |
 | A built-in PR tool | Use the forge command that the step gives, such as `gh pr create`. That is not a skip, so write no line. |

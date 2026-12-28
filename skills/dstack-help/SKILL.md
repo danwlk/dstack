@@ -6,6 +6,8 @@ disable-model-invocation: true
 
 # Dstack help
 
+In Claude Code, read [the Claude Code adapter](../../docs/harness/claude-code.md) once per session before you follow this skill. It maps the Cursor names in dstack skills to Claude Code.
+
 Answer the user's question about dstack, hand them a prompt they can send, and link the file the answer came from. For a help question, don't start the work. The user asked how, and a dstack run spends real tokens, so let them send the prompt.
 
 A message that asks for work, such as "use dstack to fix this bug", is not a help question. Read [`lock-in-mode`](../lock-in-mode/SKILL.md), do the work under it, and mention once that a Custom Mode keeps it on.
@@ -24,7 +26,7 @@ Infer the need from the message and the conversation. A named situation, such as
 
 Check the state that changes the answer, and mention it only when it does:
 
-- No `~/.cursor/rules/lock-in-models.mdc` means `/setup-dstack` hasn't run for this user, so every role uses its default model.
+- No `~/.cursor/rules/dstack-models.mdc` means `/setup-dstack` hasn't run for this user, so every role uses its default model.
 - No `verify-*` skill or other app harness in the project means agents have no scripted way to drive the app. Mention `/create-verification-skill` when the question is about proving a change works.
 - No formal verification skill in the project means no property is checked past what tests reach. Mention `/create-formal-verification-skill` when the question is about a race, an invariant, or another case tests rarely hit. When one exists and the code it covers changed after the commit it records as last in sync, mention `/maintain-formal-verification-skill` if the question touches that code.
 
@@ -35,7 +37,7 @@ When the model rule is missing and it matters, ask whether the user wants to pic
 
 ## Get set up
 
-1. Install the plugin. dstack isn't installable yet, because it still needs a marketplace file and the Claude Code copy of the skills. Say so if the user asks.
+1. Install the plugin with `/plugin marketplace add danwlk/dstack`, then `/plugin install dstack@dstack`.
 2. Run [`/setup-dstack`](../setup-dstack/SKILL.md). It asks for a reasoning budget, maps a model to each role, and writes a rule. The rule applies to new chats. Then it offers once each to generate a verification skill and a formal verification skill for the project, unless the project already has one.
 3. Start a real task with `/lock-in-mode`, a goal, and a check that can pass or fail.
 
@@ -115,7 +117,7 @@ Close calls:
 
 Not in dstack:
 
-- `/deslop`, `control-cli`, and `control-ui` ship in the `cursor-team-kit` plugin.
+- `/deslop`, `control-cli`, and `control-ui` ship in the `cursor-team-kit` plugin, which isn't available in Claude Code. The adapter says what to do instead.
 - `/loop` and `/create-skill` are Cursor built-ins.
 - dstack has no `/orchestrate` skill. If the slash menu shows `/orchestrate`, another plugin provides it.
 

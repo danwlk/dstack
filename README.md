@@ -8,9 +8,23 @@ if you want to go fast, go deep first. the goal is not to maximize loc, it's to 
 
 ## install
 
-dstack isn't installable yet. it still needs a marketplace file and the claude code copy of the skills.
+in claude code:
 
-once it's installed in claude code, plugin commands and agents get a prefix, so `/lock-in-mode` is `/dstack:lock-in-mode`. the [claude code adapter](./docs/harness/claude-code.md) maps every other cursor name. in claude code, `/dstack:setup-dstack` writes your model choices to `~/.claude/rules/lock-in-models.md`, and a step that needs a cursor-only feature, such as bugbot or automations, is skipped with a one-line note.
+```bash
+/plugin marketplace add danwlk/dstack
+/plugin install dstack@dstack
+```
+
+this repo is private, so the install works only for github accounts that can read it.
+
+every push to `main` counts as a new version. to update, run these in a terminal, then start a new session:
+
+```bash
+claude plugin marketplace update dstack
+claude plugin update dstack@dstack
+```
+
+claude code prefixes plugin commands and agents, so `/lock-in-mode` is `/dstack:lock-in-mode`. the skills still use cursor's names, and the [claude code adapter](./docs/harness/claude-code.md) maps them. in claude code, `/dstack:setup-dstack` writes your model choices to `~/.claude/rules/dstack-models.md`, and a step that needs a cursor-only feature, such as bugbot or automations, is skipped with a one-line note.
 
 ## get started
 
@@ -247,7 +261,7 @@ a few things `lock-in-mode` references but doesn't bundle:
 - `control-cli` (for CLIs and TUIs) and `control-ui` (for browser, Electron, web) ship in `cursor-team-kit` too.
 - `/create-skill` is a cursor built-in. cursor also ships a built-in `/autopilot` that watches a pr. inside `lock-in-mode`, pr-status requests go to the [babysit playbook](./skills/lock-in-mode/playbooks/babysit.md) instead.
 
-install `cursor-team-kit` alongside dstack if you want the full set.
+`cursor-team-kit` isn't available in claude code. there, the [adapter](./docs/harness/claude-code.md) tells the agent to do those steps itself.
 
 ## why are there no planning skills?
 

@@ -15,8 +15,6 @@ in claude code:
 /plugin install dstack@dstack
 ```
 
-this repo is private, so the install works only for github accounts that can read it.
-
 every push to `main` counts as a new version. to update, run these in a terminal, then start a new session:
 
 ```bash

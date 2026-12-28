@@ -24,6 +24,8 @@ claude plugin update dstack@dstack
 
 claude code prefixes plugin commands and agents, so `/lock-in-mode` is `/dstack:lock-in-mode`. the skills still use cursor's names, and the [claude code adapter](./docs/harness/claude-code.md) maps them. in claude code, `/dstack:setup-dstack` writes your model choices to `~/.claude/rules/dstack-models.md`, and a step that needs a cursor-only feature, such as bugbot or automations, is skipped with a one-line note.
 
+the gemini reviewer needs google's antigravity cli, `agy`, installed and signed in. the code it reviews goes to google. without `agy`, your chat's model takes that seat.
+
 ## get started
 
 two steps:

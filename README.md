@@ -22,7 +22,7 @@ claude plugin marketplace update dstack
 claude plugin update dstack@dstack
 ```
 
-claude code prefixes plugin commands and agents, so `/lock-in-mode` is `/dstack:lock-in-mode`. the skills still use cursor's names, and the [claude code adapter](./docs/harness/claude-code.md) maps them. in claude code, `/dstack:setup-dstack` writes your model choices to `~/.claude/rules/dstack-models.md`, and a step that needs a cursor-only feature, such as bugbot or automations, is skipped with a one-line note.
+every dstack command starts with `dstack:`, such as `/dstack:lock-in-mode`. pstack was written for cursor, so the skill files still use cursor's names. the [claude code adapter](./docs/harness/claude-code.md) tells claude what each one means. a step that needs a cursor-only feature, such as bugbot or automations, is skipped with a one-line note.
 
 the gemini reviewer needs google's antigravity cli, `agy`, installed and signed in. the code it reviews goes to google. without `agy`, your chat's model takes that seat.
 
@@ -30,30 +30,30 @@ the gemini reviewer needs google's antigravity cli, `agy`, installed and signed 
 
 two steps:
 
-1. run [`/setup-dstack`](./skills/setup-dstack/SKILL.md), pick a reasoning budget, and choose which models you want.
-2. use [`/lock-in-mode`](./skills/lock-in-mode/SKILL.md) whenever you're doing anything that requires rigor.
+1. run [`/dstack:setup-dstack`](./skills/setup-dstack/SKILL.md), pick a reasoning budget, and choose which models you want.
+2. use [`/dstack:lock-in-mode`](./skills/lock-in-mode/SKILL.md) whenever you're doing anything that requires rigor.
 
-new here? the [dstack guide](./docs/guide/README.md) walks you through a first real task, from setup and prompting through verification and overnight runs. stuck, or unsure which skill fits? ask [`/dstack-help`](./skills/dstack-help/SKILL.md).
+new here? the [dstack guide](./docs/guide/README.md) walks you through a first real task, from setup and prompting through verification and overnight runs. stuck, or unsure which skill fits? ask [`/dstack:dstack-help`](./skills/dstack-help/SKILL.md).
 
-that's it. the other skills are situational, and the mode skill uses them for you as needed. out of the box, code delegates (feature, refactoring, bug fix, perf, hillclimb), prose, and judgment go to opus 5.6 at xhigh, and no role runs above xhigh. outside a review panel, fable 5.2 runs only when you name it or after two opus 5.6 runs of the same brief fail. the default panel is fable 5.2 / opus 5.6 / gemini 4 neon. [`/setup-dstack`](./skills/setup-dstack/SKILL.md) changes any of it.
+that's it. the other skills are situational, and the mode skill uses them for you as needed. out of the box, code delegates (feature, refactoring, bug fix, perf, hillclimb), prose, and judgment go to opus 5.6 at xhigh, and no role runs above xhigh. outside a review panel, fable 5.2 runs only when you name it or after two opus 5.6 runs of the same brief fail. the default panel is fable 5.2 / opus 5.6 / gemini 4 neon. [`/dstack:setup-dstack`](./skills/setup-dstack/SKILL.md) changes any of it.
 
 ## usage
 
-use [`/lock-in-mode`](./skills/lock-in-mode/SKILL.md) at the start of a task. it reads your request, picks from a set of playbooks, and runs the other skills as the steps need them.
+use [`/dstack:lock-in-mode`](./skills/lock-in-mode/SKILL.md) at the start of a task. it reads your request, picks from a set of playbooks, and runs the other skills as the steps need them.
 
-pick `/lock-in-mode` from the `/` menu before you type your task, so cursor attaches the skill to the message.
+put `/dstack:lock-in-mode` at the start of your message, then type your task after it. later in a message, a command only tells claude it may run that skill.
 
-### just use [`/lock-in-mode`](./skills/lock-in-mode/SKILL.md)
+### just use `lock-in-mode`
 
 this skill is the main shortcut. use it whenever you need the agent to do rigorous engineering work. it comes with twenty-two playbooks:
 
 ```
-/lock-in-mode this pr has a subtle bug where the scroll drifts every 750ms even when idle. repro
+/dstack:lock-in-mode this pr has a subtle bug where the scroll drifts every 750ms even when idle. repro
 first, then fix and verify.
 ```
 
 ```
-/lock-in-mode i'm going to bed. land the stack even if ci flakes. i want everything merged by
+/dstack:lock-in-mode i'm going to bed. land the stack even if ci flakes. i want everything merged by
 morning.
 ```
 
@@ -97,20 +97,20 @@ when invoked it:
 
 the full rules and playbooks live in [`skills/lock-in-mode/SKILL.md`](./skills/lock-in-mode/SKILL.md).
 
-to keep [`/lock-in-mode`](./skills/lock-in-mode/SKILL.md) on across turns, pick it from the `/` menu and press option+enter (mac) or alt+enter (windows) instead of enter. that makes it a [custom mode](https://cursor.com/docs/skills#using-a-skill-as-a-custom-mode), which cursor offers in the agents window and the cli. it stays in context every turn until you exit the mode. plain enter attaches it to one message only.
+[`/dstack:lock-in-mode`](./skills/lock-in-mode/SKILL.md) stays in the chat after you run it, so you don't need to type it on every message. type it again when you start a new task, or if a very long chat stops following it.
 
-[`/lock-in-mode`](./skills/lock-in-mode/SKILL.md) works extremely well with cursor's `/loop` command. you can make cursor work for many hours without sacrificing rigor.
+[`/dstack:lock-in-mode`](./skills/lock-in-mode/SKILL.md) works extremely well with claude code's built-in `/loop` command. you can make claude work for many hours without sacrificing rigor.
 
 ## skills
 
-[`/lock-in-mode`](./skills/lock-in-mode/SKILL.md) runs most of these for you when a step needs them (`why`, `architect`, `arena`, `swarm`, `interrogate`, `unslop`, `no-comments`, `technical-writing`, `tdd`, and the principles). the table below is for when you want one directly:
+[`/dstack:lock-in-mode`](./skills/lock-in-mode/SKILL.md) runs most of these for you when a step needs them (`why`, `architect`, `arena`, `swarm`, `interrogate`, `unslop`, `no-comments`, `technical-writing`, `tdd`, and the principles). the table below is for when you want one directly:
 
 ```
-/how do we cancel runs? do we have an n+1 when we look up every run to cancel?
+/dstack:how do we cancel runs? do we have an n+1 when we look up every run to cancel?
 ```
 
 ```
-/interrogate review this pr.
+/dstack:interrogate review this pr.
 ```
 
 <details>
@@ -118,42 +118,42 @@ to keep [`/lock-in-mode`](./skills/lock-in-mode/SKILL.md) on across turns, pick 
 
 | skill | use it when |
 |---|---|
-| [`/lock-in-mode`](./skills/lock-in-mode/SKILL.md) | default entry point for any non-trivial task. |
-| [`/dstack-help`](./skills/dstack-help/SKILL.md) | you're new to dstack, or unsure which skill, playbook, or principle fits. finds out what you're trying to do, answers that part, and hands you a prompt to type. runs only when you type `/dstack-help`. |
-| [`/in-your-own-words`](./skills/in-your-own-words/SKILL.md) | you want the agent to play back your goal and the problem before it starts. runs only when you type `/in-your-own-words`. |
-| [`/sharpen`](./skills/sharpen/SKILL.md) | you want a prompt made deeper, not bigger, before you send it: what a top professional would do that you didn't ask for, the raw material they'd start from, their methods and tools, and an outside check that the result is right. hands back the rewritten prompt, which asks the agent to prototype any choice an experiment can settle and leaves product and preference choices to you. doesn't do the task. runs only when you type `/sharpen`. |
-| [`/reframe`](./skills/reframe/SKILL.md) | you can't name what you're building, so you can't ask an agent for it clearly. starts from your files and your own words. if they could describe more than one problem, it lists the two or three it could be, with the sign that tells each apart, and picks the likeliest. then it gives 8 to 12 expert terms ranked by how much they'd change what you build, each tied to the part of your description it names and to a real project whose link it checked. borrows terms from 2 or 3 neighboring fields that solved the same problem under other names, says where each analogy breaks, then rewrites your description with the new words. runs only when you type `/reframe`. |
-| [`/how`](./skills/how/SKILL.md) | you want a walkthrough of how a subsystem works. |
-| [`/why`](./skills/why/SKILL.md) | you want to know why something was built this way. answers from the record, not the code: the commits and pr discussions that introduced it and each later change, and other sources when that trail is thin. cites what the authors wrote, marks its own inferences, and says what the record does not answer. |
-| [`/recall`](./skills/recall/SKILL.md) | you're starting or resuming work and want your recent context on a topic rebuilt from your own chat history and the shared record, handed back as a tight current-state brief. |
-| [`/ketchup`](./skills/ketchup/SKILL.md) | you want what changed in this chat since your last message, in plain words and small visuals, with every item waiting on you listed and decidable from the reply alone, even when that makes the reply long. |
-| [`/ketchup-video`](./skills/ketchup-video/SKILL.md) | you want the `/ketchup` catch-up as a short subtitled video of slides, with the calls waiting on you as text under it. |
-| [`/blast-radius`](./skills/blast-radius/SKILL.md) | you have a small-looking change and want to know what else it could break, with the one fact it's safe because of proven by running code, not asserted. |
-| [`/architect`](./skills/architect/SKILL.md) | you're about to write code that crosses a function boundary and want the caller's usage, types, and module shape settled first. |
-| [`/arena`](./skills/arena/SKILL.md) | you want N parallel attempts at the same thing, then to grab the best parts of each. |
-| [`/swarm`](./skills/swarm/SKILL.md) | you want N parallel workers across different slices or races, then one aggregated report. |
-| [`/interrogate`](./skills/interrogate/SKILL.md) | you have a diff and want different models to try to break it, keeping only findings a run proves. |
-| [`/automate-me`](./skills/automate-me/SKILL.md) | you want your own `-mode` skill, drafted from how you've actually worked. |
-| [`/make-bot-ui`](./skills/make-bot-ui/SKILL.md) | you want a page or dashboard whose buttons wake a Grok Bot over a webhook, including the sender-key handoff and Tailscale. |
-| [`/setup-dstack`](./skills/setup-dstack/SKILL.md) | you want to pick which models dstack uses per role. detects your models and writes a config rule. |
-| [`/reflect`](./skills/reflect/SKILL.md) | a long task landed and you want the recipe captured as a skill edit. |
-| [`/correct`](./skills/correct/SKILL.md) | you keep correcting agents for the same mistakes. mines history for mistake classes, fixes each at the highest level that works (architecture, then types, lint, and ci, then tests, with docs last), and keeps a table pairing each rule with what enforces it. |
-| [`/no-prose`](./skills/no-prose/SKILL.md) | you want to cut agent-facing markdown bloat. inventories docs, rules, and skills, replaces enforceable claims with code, types, lints, or tests, deletes dead prose, and drops surviving text that fails blinded ablation. |
-| [`/teach`](./skills/teach/SKILL.md) | you want to actually understand a change or subsystem, not just have it summarized. runs how + why and weaves one plain explanation, built up diagram by diagram. |
-| [`/tdd`](./skills/tdd/SKILL.md) | you're fixing a bug and there's a cheap local test path. write the failing test first, then the fix. |
-| [`/benchmark-checklist`](./skills/benchmark-checklist/SKILL.md) | you ran a benchmark or measured a speedup or regression. vets the number (limiter, tuning, errors, repeat runs, end-to-end relevance) before you report or act on it. |
-| [`/no-comments`](./skills/no-comments/SKILL.md) | strip comments before review; spawns Comment Sicko, fixes accepted findings, offers encodings for claimed constraints. |
-| [`/typescript-best-practices`](./skills/typescript-best-practices/SKILL.md) | you're reading or editing typescript. grounds the type-system-discipline principle in syntax. |
-| [`/figure-it-out`](./skills/figure-it-out/SKILL.md) | no bundled playbook fits. designs a rigorous, auditable playbook for the task. |
-| [`/show-me-your-work`](./skills/show-me-your-work/SKILL.md) | you want a reviewable decision trail. logs decisions to a tsv you can commit. |
-| [`/create-verification-skill`](./skills/create-verification-skill/SKILL.md) | your project has no scripted way to prove app behavior. generates a project-local verify skill with a feature map, for any language or platform. |
-| [`/maintain-verification-skill`](./skills/maintain-verification-skill/SKILL.md) | your verify skill's feature map has drifted from the app. source wave + one live pass, at most one PR of proven corrections. |
-| [`/create-formal-verification-skill`](./skills/create-formal-verification-skill/SKILL.md) | tests can't reach the case that breaks a race, retry, state machine, parser, or unsafe code. verifies one property with the tool that fits and generates a project-local skill to recheck it on every change. |
-| [`/maintain-formal-verification-skill`](./skills/maintain-formal-verification-skill/SKILL.md) | code your formal verification covers has changed since it was last checked. updates the model, harness, or properties to match the code, reruns, and says whether each failure is drift in the verification or a bug in the code. |
-| [`/statechart`](./skills/statechart/SKILL.md) | someone who owns the behavior or proof needs to see it, not read a spec. checks a tla+ model or a lean 4 proof, draws it as mermaid, marks each rule break or unproven gap, and gives the shortest path to each one. |
-| [`/unslop`](./skills/unslop/SKILL.md) | you're cleaning up writing. removes AI tells. |
-| [`/bro`](./skills/bro/SKILL.md) | you want the last message restated in plain human language, no jargon. |
-| [`/technical-writing`](./skills/technical-writing/SKILL.md) | layered doc standard (Diátaxis + Google developer style + STE + Global English) for docs, RFCs, readmes, PR descriptions, commit messages. |
+| [`/dstack:lock-in-mode`](./skills/lock-in-mode/SKILL.md) | default entry point for any non-trivial task. |
+| [`/dstack:dstack-help`](./skills/dstack-help/SKILL.md) | you're new to dstack, or unsure which skill, playbook, or principle fits. finds out what you're trying to do, answers that part, and hands you a prompt to type. runs only when you type `/dstack:dstack-help`. |
+| [`/dstack:in-your-own-words`](./skills/in-your-own-words/SKILL.md) | you want the agent to play back your goal and the problem before it starts. runs only when you type `/dstack:in-your-own-words`. |
+| [`/dstack:sharpen`](./skills/sharpen/SKILL.md) | you want a prompt made deeper, not bigger, before you send it: what a top professional would do that you didn't ask for, the raw material they'd start from, their methods and tools, and an outside check that the result is right. hands back the rewritten prompt, which asks the agent to prototype any choice an experiment can settle and leaves product and preference choices to you. doesn't do the task. runs only when you type `/dstack:sharpen`. |
+| [`/dstack:reframe`](./skills/reframe/SKILL.md) | you can't name what you're building, so you can't ask an agent for it clearly. starts from your files and your own words. if they could describe more than one problem, it lists the two or three it could be, with the sign that tells each apart, and picks the likeliest. then it gives 8 to 12 expert terms ranked by how much they'd change what you build, each tied to the part of your description it names and to a real project whose link it checked. borrows terms from 2 or 3 neighboring fields that solved the same problem under other names, says where each analogy breaks, then rewrites your description with the new words. runs only when you type `/dstack:reframe`. |
+| [`/dstack:how`](./skills/how/SKILL.md) | you want a walkthrough of how a subsystem works. |
+| [`/dstack:why`](./skills/why/SKILL.md) | you want to know why something was built this way. answers from the record, not the code: the commits and pr discussions that introduced it and each later change, and other sources when that trail is thin. cites what the authors wrote, marks its own inferences, and says what the record does not answer. |
+| [`/dstack:recall`](./skills/recall/SKILL.md) | you're starting or resuming work and want your recent context on a topic rebuilt from your own chat history and the shared record, handed back as a tight current-state brief. |
+| [`/dstack:ketchup`](./skills/ketchup/SKILL.md) | you want what changed in this chat since your last message, in plain words and small visuals, with every item waiting on you listed and decidable from the reply alone, even when that makes the reply long. |
+| [`/dstack:ketchup-video`](./skills/ketchup-video/SKILL.md) | you want the `/dstack:ketchup` catch-up as a short subtitled video of slides, with the calls waiting on you as text under it. |
+| [`/dstack:blast-radius`](./skills/blast-radius/SKILL.md) | you have a small-looking change and want to know what else it could break, with the one fact it's safe because of proven by running code, not asserted. |
+| [`/dstack:architect`](./skills/architect/SKILL.md) | you're about to write code that crosses a function boundary and want the caller's usage, types, and module shape settled first. |
+| [`/dstack:arena`](./skills/arena/SKILL.md) | you want N parallel attempts at the same thing, then to grab the best parts of each. |
+| [`/dstack:swarm`](./skills/swarm/SKILL.md) | you want N parallel workers across different slices or races, then one aggregated report. |
+| [`/dstack:interrogate`](./skills/interrogate/SKILL.md) | you have a diff and want different models to try to break it, keeping only findings a run proves. |
+| [`/dstack:automate-me`](./skills/automate-me/SKILL.md) | you want your own `-mode` skill, drafted from how you've actually worked. |
+| [`/dstack:make-bot-ui`](./skills/make-bot-ui/SKILL.md) | you want a page or dashboard whose buttons wake a Grok Bot over a webhook, including the sender-key handoff and Tailscale. |
+| [`/dstack:setup-dstack`](./skills/setup-dstack/SKILL.md) | you want to pick which models dstack uses per role. detects your models and writes a config rule. |
+| [`/dstack:reflect`](./skills/reflect/SKILL.md) | a long task landed and you want the recipe captured as a skill edit. |
+| [`/dstack:correct`](./skills/correct/SKILL.md) | you keep correcting agents for the same mistakes. mines history for mistake classes, fixes each at the highest level that works (architecture, then types, lint, and ci, then tests, with docs last), and keeps a table pairing each rule with what enforces it. |
+| [`/dstack:no-prose`](./skills/no-prose/SKILL.md) | you want to cut agent-facing markdown bloat. inventories docs, rules, and skills, replaces enforceable claims with code, types, lints, or tests, deletes dead prose, and drops surviving text that fails blinded ablation. |
+| [`/dstack:teach`](./skills/teach/SKILL.md) | you want to actually understand a change or subsystem, not just have it summarized. runs how + why and weaves one plain explanation, built up diagram by diagram. |
+| [`/dstack:tdd`](./skills/tdd/SKILL.md) | you're fixing a bug and there's a cheap local test path. write the failing test first, then the fix. |
+| [`/dstack:benchmark-checklist`](./skills/benchmark-checklist/SKILL.md) | you ran a benchmark or measured a speedup or regression. vets the number (limiter, tuning, errors, repeat runs, end-to-end relevance) before you report or act on it. |
+| [`/dstack:no-comments`](./skills/no-comments/SKILL.md) | strip comments before review; spawns Comment Sicko, fixes accepted findings, offers encodings for claimed constraints. |
+| [`/dstack:typescript-best-practices`](./skills/typescript-best-practices/SKILL.md) | you're reading or editing typescript. grounds the type-system-discipline principle in syntax. |
+| [`/dstack:figure-it-out`](./skills/figure-it-out/SKILL.md) | no bundled playbook fits. designs a rigorous, auditable playbook for the task. |
+| [`/dstack:show-me-your-work`](./skills/show-me-your-work/SKILL.md) | you want a reviewable decision trail. logs decisions to a tsv you can commit. |
+| [`/dstack:create-verification-skill`](./skills/create-verification-skill/SKILL.md) | your project has no scripted way to prove app behavior. generates a project-local verify skill with a feature map, for any language or platform. |
+| [`/dstack:maintain-verification-skill`](./skills/maintain-verification-skill/SKILL.md) | your verify skill's feature map has drifted from the app. source wave + one live pass, at most one PR of proven corrections. |
+| [`/dstack:create-formal-verification-skill`](./skills/create-formal-verification-skill/SKILL.md) | tests can't reach the case that breaks a race, retry, state machine, parser, or unsafe code. verifies one property with the tool that fits and generates a project-local skill to recheck it on every change. |
+| [`/dstack:maintain-formal-verification-skill`](./skills/maintain-formal-verification-skill/SKILL.md) | code your formal verification covers has changed since it was last checked. updates the model, harness, or properties to match the code, reruns, and says whether each failure is drift in the verification or a bug in the code. |
+| [`/dstack:statechart`](./skills/statechart/SKILL.md) | someone who owns the behavior or proof needs to see it, not read a spec. checks a tla+ model or a lean 4 proof, draws it as mermaid, marks each rule break or unproven gap, and gives the shortest path to each one. |
+| [`/dstack:unslop`](./skills/unslop/SKILL.md) | you're cleaning up writing. removes AI tells. |
+| [`/dstack:bro`](./skills/bro/SKILL.md) | you want the last message restated in plain human language, no jargon. |
+| [`/dstack:technical-writing`](./skills/technical-writing/SKILL.md) | layered doc standard (Diátaxis + Google developer style + STE + Global English) for docs, RFCs, readmes, PR descriptions, commit messages. |
 
 </details>
 
@@ -161,61 +161,63 @@ to keep [`/lock-in-mode`](./skills/lock-in-mode/SKILL.md) on across turns, pick 
 
 ### examples
 
-mostly, type [`/lock-in-mode`](./skills/lock-in-mode/SKILL.md) at the start of a task and let it route to a playbook. the other skills fire as the steps need them. a few are worth calling directly.
+mostly, type [`/dstack:lock-in-mode`](./skills/lock-in-mode/SKILL.md) at the start of a task and let it route to a playbook. the other skills fire as the steps need them. a few are worth calling directly.
 
 
 <details>
 <summary>all the examples</summary>
 
 ```
-bug fix:           /lock-in-mode this pr has a subtle bug where the scroll drifts every 750ms even
-                   when idle. repro first, then fix and verify.
-perf:              /lock-in-mode a big list takes a second or two to load even though we virtualize.
-                   run a cpu trace and tell me why.
-feature:           /lock-in-mode build a small feature behind a feature flag. verify it really works.
-prototype:         /lock-in-mode build two prototypes of the markdown renderer so we can compare.
-                   spawn an agent for each.
-multi-phase:       /lock-in-mode open source these skills as a plugin. nothing internal leaks, work
-                   in a temp dir, show me the dependency graph first.
-overnight run:     /lock-in-mode i'm going to bed. land the stack even if ci flakes. i want
+bug fix:           /dstack:lock-in-mode this pr has a subtle bug where the scroll drifts every 750ms
+                   even when idle. repro first, then fix and verify.
+perf:              /dstack:lock-in-mode a big list takes a second or two to load even though we
+                   virtualize. run a cpu trace and tell me why.
+feature:           /dstack:lock-in-mode build a small feature behind a feature flag. verify it
+                   really works.
+prototype:         /dstack:lock-in-mode build two prototypes of the markdown renderer so we can
+                   compare. spawn an agent for each.
+multi-phase:       /dstack:lock-in-mode open source these skills as a plugin. nothing internal
+                   leaks, work in a temp dir, show me the dependency graph first.
+overnight run:     /dstack:lock-in-mode i'm going to bed. land the stack even if ci flakes. i want
                    everything merged by morning.
-babysit:           /lock-in-mode check on pr 123. anything outstanding?
-visual parity:     /lock-in-mode the row spacing is too tall when this flag is on. the second image
-                   is correct. repro and fix until it matches.
-figure it out:     /lock-in-mode i'm stepping away. migrate every caller from the synchronous store
-                   to the new async one, keeping behavior identical. i want to trust it was done
-                   right when i'm back.
-how:               /how do we cancel runs? do we have an n+1 when we look up every run to cancel?
-why:               /why is this feature flag not on yet?
-architect:         design this instrumentation to be high signal with no false positives. /architect
-                   this first.
-arena:             /arena take my prompt to the arena verbatim. i want to compare their proposals
-                   with yours.
-swarm:             /swarm check every package under packages/ against its check.sh. one worker per
-                   package. one report.
-interrogate:       /interrogate review this pr.
-tdd:               /tdd implement
-unslop:            can we unslop and tighten the new changes?
-reflect:           /reflect that took too long. capture what we learned so the next run doesn't
-                   repeat it.
-correct:           /correct
-no-prose:          /no-prose
-show-me-your-work: /show-me-your-work keep a decision trail i can review when i'm back.
-automate-me:       /automate-me
-help:              /dstack-help which skill should i use to review this branch?
+babysit:           /dstack:lock-in-mode check on pr 123. anything outstanding?
+visual parity:     /dstack:lock-in-mode the row spacing is too tall when this flag is on. the second
+                   image is correct. repro and fix until it matches.
+figure it out:     /dstack:lock-in-mode i'm stepping away. migrate every caller from the synchronous
+                   store to the new async one, keeping behavior identical. i want to trust it was
+                   done right when i'm back.
+how:               /dstack:how do we cancel runs? do we have an n+1 when we look up every run to
+                   cancel?
+why:               /dstack:why is this feature flag not on yet?
+architect:         /dstack:architect design this instrumentation to be high signal with no false
+                   positives.
+arena:             /dstack:arena take my prompt to the arena verbatim. i want to compare their
+                   proposals with yours.
+swarm:             /dstack:swarm check every package under packages/ against its check.sh. one
+                   worker per package. one report.
+interrogate:       /dstack:interrogate review this pr.
+tdd:               /dstack:tdd implement
+unslop:            /dstack:unslop tighten the new changes.
+reflect:           /dstack:reflect that took too long. capture what we learned so the next run
+                   doesn't repeat it.
+correct:           /dstack:correct
+no-prose:          /dstack:no-prose
+show-me-your-work: /dstack:show-me-your-work keep a decision trail i can review when i'm back.
+automate-me:       /dstack:automate-me
+help:              /dstack:dstack-help which skill should i use to review this branch?
 ```
 
 </details>
 
 ## the `dstack-agent` and Comment Sicko subagents
 
-[`/lock-in-mode`](./skills/lock-in-mode/SKILL.md) runs in the chat that receives it. that chat owns the playbook, the todo list, and every subagent spawn.
+[`/dstack:lock-in-mode`](./skills/lock-in-mode/SKILL.md) runs in the chat that receives it. that chat owns the playbook, the todo list, and every subagent spawn.
 
-dstack also ships [`subagent_type: "dstack-agent"`](./agents/dstack-agent.md) as the wrapper for delegates spawned during a run. it reads `lock-in-mode` in full, including its inline principles index, before doing any work. substituting `generalPurpose` skips that read and drifts. do not spawn `dstack-agent` to run the playbook itself.
+dstack also ships [`subagent_type: "dstack:dstack-agent"`](./agents/dstack-agent.md) as the wrapper for delegates spawned during a run. it reads `lock-in-mode` in full, including its inline principles index, before doing any work. substituting `general-purpose` skips that read and drifts. do not spawn `dstack-agent` to run the playbook itself.
 
-[`/lock-in-mode`](./skills/lock-in-mode/SKILL.md) and [`subagent_type: "dstack-agent"`](./agents/dstack-agent.md) route through the same wrapper.
+[`/dstack:lock-in-mode`](./skills/lock-in-mode/SKILL.md) and [`subagent_type: "dstack:dstack-agent"`](./agents/dstack-agent.md) route through the same wrapper.
 
-dstack also ships [Comment Sicko](./agents/comment-sicko.md), a read-only comment reviewer available as `subagent_type: "comment-sicko"`. usually invoke it through [`/no-comments`](./skills/no-comments/SKILL.md), not directly.
+dstack also ships [Comment Sicko](./agents/comment-sicko.md), a read-only comment reviewer available as `subagent_type: "dstack:comment-sicko"`. usually invoke it through [`/dstack:no-comments`](./skills/no-comments/SKILL.md), not directly.
 
 ## principles
 
@@ -255,33 +257,33 @@ twenty-four short skills, one principle each. `lock-in-mode` indexes them inline
 
 ## not shipped here
 
-a few things `lock-in-mode` references but doesn't bundle:
+the skill files mention a few cursor tools that claude code doesn't have:
 
-- `/deslop` and the `deslop` skill ship in the `cursor-team-kit` plugin.
-- `control-cli` (for CLIs and TUIs) and `control-ui` (for browser, Electron, web) ship in `cursor-team-kit` too.
-- `/create-skill` is a cursor built-in. cursor also ships a built-in `/autopilot` that watches a pr. inside `lock-in-mode`, pr-status requests go to the [babysit playbook](./skills/lock-in-mode/playbooks/babysit.md) instead.
+- `/deslop` cleans up a diff. claude does that step itself.
+- `control-cli` (for CLIs and TUIs) and `control-ui` (for browser, Electron, web) drive an app. claude uses its browser tools or the terminal instead.
+- `/create-skill` writes a `SKILL.md`. claude writes the file itself, with the [authoring a skill playbook](./skills/lock-in-mode/playbooks/authoring-a-skill.md).
 
-`cursor-team-kit` isn't available in claude code. there, the [adapter](./docs/harness/claude-code.md) tells the agent to do those steps itself.
+to check on a pr, ask `/dstack:lock-in-mode`. it uses the [babysit playbook](./skills/lock-in-mode/playbooks/babysit.md).
 
 ## why are there no planning skills?
 
-cursor already has a plan mode which works with dstack. if you want to make a plan, [`/lock-in-mode`](./skills/lock-in-mode/SKILL.md) covers it, but it's not a default. 
+claude code already has a plan mode which works with dstack. if you want to make a plan, [`/dstack:lock-in-mode`](./skills/lock-in-mode/SKILL.md) covers it, but it's not a default.
 
 ## make it yours
 
 `lock-in-mode` still follows the style of pstack's `poteto-mode`.
 
-type [`/automate-me`](./skills/automate-me/SKILL.md). it mines your recent transcripts, drafts a `<your-name>-mode` skill from how you've actually worked, and routes through dstack underneath. you keep dstack as the base and end up with your own routing skill alongside `lock-in-mode`.
+type [`/dstack:automate-me`](./skills/automate-me/SKILL.md). it mines your recent transcripts, drafts a `<your-name>-mode` skill from how you've actually worked, and routes through dstack underneath. you keep dstack as the base and end up with your own routing skill alongside `lock-in-mode`.
 
-models are configurable too. type [`/setup-dstack`](./skills/setup-dstack/SKILL.md). it detects the models you have access to and writes a small always-applied rule mapping each role (code, judgment, the review panels) to a model. every skill reads it and falls back to sensible defaults when the rule is absent, so you override only what you want.
+models are configurable too. type [`/dstack:setup-dstack`](./skills/setup-dstack/SKILL.md). it detects the models you have access to and writes a small rule file, `~/.claude/rules/dstack-models.md`, mapping each role (code, judgment, the review panels) to a model. claude code loads it into every new session. every skill reads it and falls back to sensible defaults when the rule is absent, so you override only what you want.
 
-when a default changes, a rule written before the change still pins the old default until you run `/setup-dstack` again. that run replaces the old defaults it recognizes and keeps any other role whose model differs from the default. to drop a pin it does not recognize, delete that role's line or the file first.
+when a default changes, a rule written before the change still pins the old default until you run `/dstack:setup-dstack` again. that run replaces the old defaults it recognizes and keeps any other role whose model differs from the default. to drop a pin it does not recognize, delete that role's line or the file first.
 
 ## automations
 
 dstack also ships a dormant [benny automation pack](./automations/benny/). benny triages slack issue reports, then reproduces and fixes confirmed bugs with real ui evidence. its files are not registered as slash skills.
 
-to set it up, point cursor at [`FOR_AGENTS.md`](./automations/benny/FOR_AGENTS.md). setup copies the pack into the target repository at `.cursor/automations/benny/`, enables dstack there for shared skills, and keeps user configuration outside the copied pack. benny runs on cursor automations, so it is cursor-only.
+benny runs on cursor automations, so it doesn't work in claude code as it is. use it as a model for your own [scheduled tasks](https://code.claude.com/docs/en/routines). if you do use cursor, point it at [`FOR_AGENTS.md`](./automations/benny/FOR_AGENTS.md) to set benny up.
 
 ## license
 

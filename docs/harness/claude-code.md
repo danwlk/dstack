@@ -56,8 +56,6 @@ dstack skills use Cursor names. In Claude Code, read this file once per session,
 
 A readonly seat, such as the arena judge, runs the same way. Its brief also says "do not edit files", and you check `git status` afterward.
 
-The code a Gemini seat reads goes to Google and counts toward the user's Google plan.
-
 ## setup-dstack
 
 Claude Code loads every `.md` file in `~/.claude/rules/` into each new session, so `setup-dstack` writes its rule there. Follow its steps with these changes:

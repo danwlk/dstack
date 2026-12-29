@@ -32,7 +32,7 @@ dstack skills use Cursor names. In Claude Code, read this file once per session,
 
 | Cursor | Claude Code |
 | --- | --- |
-| `claude-<family>-<version>-<effort>[-fast]`, such as `claude-opus-5-6-xhigh` | `model: "opus"` and `effort: "xhigh"`. `model` takes only `opus`, `sonnet`, `haiku`, `fable`. Drop `-fast`. |
+| `claude-<family>-<version>-<effort>`, such as `claude-opus-5-6-xhigh` | `model: "opus"` and `effort: "xhigh"`. `model` takes only `opus`, `sonnet`, `haiku`, `fable`. |
 | A `gemini-*` slug | Run the seat through `agy`. See Gemini seats. |
 | Any other non-Claude slug | Omit `model` so the agent runs on the session model, and say so. |
 | `auto` or `inherit-parent` | Omit `model`. |
@@ -61,7 +61,7 @@ A readonly seat, such as the arena judge, runs the same way. Its brief also says
 Claude Code loads every `.md` file in `~/.claude/rules/` into each new session, so `setup-dstack` writes its rule there. Follow its steps with these changes:
 
 - Detect. The detected models are the `model` values that the `Agent` tool schema lists, each with an effort from its `effort` values. Write a real model as `<model> <effort>`, such as `opus xhigh`. The effort is the last token, so the budget step works as written. When `agy models` works, the `gemini-*` slugs it lists are detected too. Write those as they are.
-- Defaults. Map each default slug with the rows above: `claude-opus-5-6-xhigh-fast` is `opus xhigh`, `claude-opus-5-6-high-fast` is `opus high`, `claude-fable-5-2-high` is `fable high`, and `gemini-4-neon-xhigh` stays as it is when detected, else it is `inherit-parent`.
+- Defaults. Map each default slug with the rows above: `claude-opus-5-6-xhigh` is `opus xhigh`, `claude-opus-5-6-high` is `opus high`, `claude-fable-5-2-high` is `fable high`, and `gemini-4-neon-xhigh` stays as it is when detected, else it is `inherit-parent`.
 - Write. Write `~/.claude/rules/dstack-models.md` with no frontmatter, then the comment lines, the `# budget` line, and one line per role from step 5. Overwrite the whole file. Never put the role lines in `CLAUDE.md` or `AGENTS.md`.
 
 ## Paths
